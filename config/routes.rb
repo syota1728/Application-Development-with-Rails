@@ -9,6 +9,14 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  resources :exercises, only: [ :index, :new, :create, :destroy ]
+
+  get "daily/:date", to: "daily_workouts#show", as: :daily_workout, constraints: { date: /\d{4}-\d{2}-\d{2}/ }
+
+  resources :workout_logs, only: [ :create, :show, :destroy ] do
+    resources :workout_sets, only: [ :create, :destroy ], shallow: true
+  end
+
+  get "calendar", to: "calendar#index"
+  root "calendar#index"
 end

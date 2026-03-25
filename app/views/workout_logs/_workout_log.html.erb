@@ -1,9 +1,13 @@
 <div class="exercise-card" id="workout_log_<%= log.id %>" style="border-left: 4px solid" data-body-part="<%= log.exercise.body_part %>" data-controller="weight-level">
   <div class="exercise-card-header">
     <h2><span class="bp-<%= log.exercise.body_part %>">●</span> <%= log.exercise.name %></h2>
-    <%= button_to "削除", workout_log_path(log), method: :delete,
-          class: "btn btn-delete btn-sm",
-          data: { turbo_confirm: "#{log.exercise.name}の記録を削除しますか？" } %>
+    <div class="exercise-card-actions">
+      <%= button_to move_up_workout_log_path(log), method: :patch, class: "btn-move" do %>&#9650;<% end %>
+      <%= button_to move_down_workout_log_path(log), method: :patch, class: "btn-move" do %>&#9660;<% end %>
+      <%= button_to "削除", workout_log_path(log), method: :delete,
+            class: "btn btn-delete btn-sm",
+            data: { turbo_confirm: "#{log.exercise.name}の記録を削除しますか？" } %>
+    </div>
   </div>
 
   <div class="weight-level-control">

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_25_135451) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_25_150609) do
   create_table "exercises", force: :cascade do |t|
     t.string "body_part", default: "その他", null: false
     t.datetime "created_at", null: false
@@ -41,6 +41,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_25_135451) do
     t.datetime "created_at", null: false
     t.integer "exercise_id", null: false
     t.date "performed_on", null: false
+    t.integer "position", default: 0
     t.datetime "updated_at", null: false
     t.integer "user_id"
     t.index ["exercise_id", "performed_on"], name: "index_workout_logs_on_exercise_id_and_performed_on", unique: true

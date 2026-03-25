@@ -130,6 +130,18 @@ button[value="delete"]:hover, button.btn-delete:hover { background: #c0392b; }
   align-items: center;
   margin-bottom: 0.5rem;
 }
+.exercise-card-actions { display: flex; align-items: center; gap: 0.25rem; }
+.btn-move {
+  background: transparent;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  color: #666;
+  line-height: 1;
+}
+.btn-move:hover { background: #eee; color: #333; }
 .btn-sm { padding: 0.25rem 0.6rem; font-size: 0.8rem; }
 
 /* Complete button */
@@ -183,6 +195,16 @@ button[value="delete"]:hover, button.btn-delete:hover { background: #c0392b; }
   border: 1px solid #bdc3c7;
 }
 .btn-exercise:hover { background: #d5dbdb; }
+.btn-exercise-registered,
+.btn-exercise-registered:hover,
+.btn-exercise[disabled],
+.btn-exercise[disabled]:hover {
+  background: #ccc !important;
+  color: #888 !important;
+  border-color: #bbb !important;
+  cursor: default;
+  opacity: 0.7;
+}
 
 /* Empty state */
 .empty-state { color: #888; font-style: italic; }

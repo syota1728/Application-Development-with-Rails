@@ -1,0 +1,33 @@
+class ExercisesController < ApplicationController
+  def index
+    @exercises = Exercise.order(:name)
+  end
+
+  def new
+    @exercise = Exercise.new
+  end
+
+  def create
+    @exercise = Exercise.new(exercise_params)
+    if @exercise.save
+      redirect_to exercises_path, notice: "種目「#{@exercise.name}」を登録しました。"
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @exercise = Exercise.find(params[:id])
+    if @exercise.destroy
+      redirect_to exercises_path, notice: "種目「#{@exercise.name}」を削除しました。"
+    else
+      redirect_to exercises_path, alert: "この種目にはトレーニング記録があるため削除できません。"
+    end
+  end
+
+  private
+
+  def exercise_params
+    params.expect(exercise: [ :name ])
+  end
+end

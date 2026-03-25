@@ -1,0 +1,23 @@
+<h1>新しい種目を登録</h1>
+
+<%= form_with model: @exercise do |f| %>
+  <% if @exercise.errors.any? %>
+    <div class="error-messages">
+      <ul>
+        <% @exercise.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :name, "種目名" %>
+    <%= f.text_field :name, autofocus: true %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "登録" %>
+    <%= link_to "戻る", exercises_path %>
+  </div>
+<% end %>

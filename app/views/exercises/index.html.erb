@@ -1,0 +1,27 @@
+<h1>種目一覧</h1>
+
+<%= link_to "新しい種目を登録", new_exercise_path, class: "btn" %>
+
+<% if @exercises.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>種目名</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @exercises.each do |exercise| %>
+        <tr>
+          <td><%= exercise.name %></td>
+          <td>
+            <%= button_to "削除", exercise_path(exercise), method: :delete,
+                  data: { turbo_confirm: "「#{exercise.name}」を削除しますか？" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>種目が登録されていません。</p>
+<% end %>

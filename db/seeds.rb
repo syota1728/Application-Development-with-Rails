@@ -4,6 +4,6 @@
 #
 # Example:
 #
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+%w[ベンチプレス スクワット デッドリフト 懸垂 ショルダープレス バーベルカール レッグプレス].each do |name|
+  Exercise.find_or_create_by!(name: name)
+end

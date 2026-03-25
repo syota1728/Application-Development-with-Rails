@@ -24,23 +24,25 @@
     </div>
   </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>セット</th>
-        <% if log.exercise.equipment_options? %><th>器具</th><% end %>
-        <th>重量 (kg)</th>
-        <th>回数</th>
-        <th>完了</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody id="workout_sets_<%= log.id %>">
-      <% log.workout_sets.order(:set_number).each do |set| %>
-        <%= render partial: "workout_sets/workout_set", locals: { workout_set: set } %>
-      <% end %>
-    </tbody>
-  </table>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>セット</th>
+          <% if log.exercise.equipment_options? %><th>器具</th><% end %>
+          <th>重量 (kg)</th>
+          <th>回数</th>
+          <th>完了</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="workout_sets_<%= log.id %>">
+        <% log.workout_sets.order(:set_number).each do |set| %>
+          <%= render partial: "workout_sets/workout_set", locals: { workout_set: set } %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 
   <%= button_to "セット追加", workout_log_workout_sets_path(log), class: "btn btn-sm", style: "margin-top: 0.5rem;" %>
 </div>

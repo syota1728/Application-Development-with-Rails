@@ -337,3 +337,27 @@ table.calendar td {
   min-width: 4em;
   color: #2c3e50;
 }
+
+/* Table wrapper for horizontal scroll on mobile */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .container { padding: 0.75rem; }
+  .exercise-card { padding: 0.75rem; }
+  .exercise-card h2 { font-size: 1rem; }
+  th, td { padding: 0.35rem 0.4rem; font-size: 0.8rem; }
+  .inline-input { width: 55px; font-size: 0.8rem; padding: 0.25rem; }
+  .inline-select { font-size: 0.75rem; padding: 0.2rem; }
+  .btn-sm { padding: 0.2rem 0.4rem; font-size: 0.7rem; }
+  .exercise-card-header { flex-wrap: wrap; gap: 0.25rem; }
+  .weight-level-inputs label { font-size: 0.75rem; }
+  .weight-preset-input { width: 55px; font-size: 0.8rem; }
+  .nav-links { gap: 0.75rem; font-size: 0.85rem; }
+  .nav-email { font-size: 0.75rem; }
+  .interval-modal { padding: 1.5rem; }
+  .timer-display { font-size: 2.5rem; }
+}

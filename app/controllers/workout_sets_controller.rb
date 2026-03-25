@@ -1,8 +1,16 @@
 class WorkoutSetsController < ApplicationController
   def create
     @workout_log = Current.user.workout_logs.find(params[:workout_log_id])
+    new_set_number = @workout_log.workout_sets.count + 1
+
+    # 前回の同じ種目のセットデータを参照
+    previous_set = find_previous_set(@workout_log.exercise_id, new_set_number)
+
     @workout_set = @workout_log.workout_sets.build(
-      set_number: @workout_log.workout_sets.count + 1
+      set_number: new_set_number,
+      weight: previous_set&.weight,
+      reps: previous_set&.reps,
+      equipment_type: previous_set&.equipment_type
     )
 
     if @workout_set.save
@@ -51,5 +59,16 @@ class WorkoutSetsController < ApplicationController
 
   def workout_set_params
     params.expect(workout_set: [ :reps, :weight, :equipment_type ])
+  end
+
+  def find_previous_set(exercise_id, set_number)
+    previous_log = Current.user.workout_logs
+      .where(exercise_id: exercise_id)
+      .where.not(id: params[:workout_log_id])
+      .order(performed_on: :desc)
+      .first
+    return nil unless previous_log
+
+    previous_log.workout_sets.find_by(set_number: set_number)
   end
 end

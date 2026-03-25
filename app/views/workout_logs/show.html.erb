@@ -1,7 +1,21 @@
 <h1><%= @workout_log.exercise.name %></h1>
 <p class="workout-date"><%= @workout_log.performed_on.strftime("%Y年%m月%d日") %></p>
 
-<div class="exercise-card" data-controller="interval-timer">
+<div class="exercise-card" data-controller="interval-timer weight-level">
+  <div class="weight-level-control">
+    <div class="weight-level-inputs">
+      <label>低 <input type="number" step="0.5" min="0" class="weight-preset-input" data-weight-level-target="low" placeholder="kg"></label>
+      <label>中 <input type="number" step="0.5" min="0" class="weight-preset-input" data-weight-level-target="mid" placeholder="kg"></label>
+      <label>高 <input type="number" step="0.5" min="0" class="weight-preset-input" data-weight-level-target="high" placeholder="kg"></label>
+    </div>
+    <div class="weight-level-slider">
+      <input type="range" min="0" max="2" value="2" step="1"
+             data-weight-level-target="slider"
+             data-action="input->weight-level#change">
+      <span class="weight-level-current" data-weight-level-target="label">高重量</span>
+    </div>
+  </div>
+
   <table>
     <thead>
       <tr>

@@ -3,12 +3,26 @@
 <div data-controller="interval-timer">
   <% if @workout_logs.any? %>
     <% @workout_logs.each do |log| %>
-      <div class="exercise-card" style="border-left: 4px solid" data-body-part="<%= log.exercise.body_part %>">
+      <div class="exercise-card" style="border-left: 4px solid" data-body-part="<%= log.exercise.body_part %>" data-controller="weight-level">
         <div class="exercise-card-header">
           <h2><span class="bp-<%= log.exercise.body_part %>">●</span> <%= log.exercise.name %></h2>
           <%= button_to "削除", workout_log_path(log), method: :delete,
                 class: "btn btn-delete btn-sm",
                 data: { turbo_confirm: "#{log.exercise.name}の記録を削除しますか？" } %>
+        </div>
+
+        <div class="weight-level-control">
+          <div class="weight-level-inputs">
+            <label>低 <input type="number" step="0.5" min="0" class="weight-preset-input" data-weight-level-target="low" placeholder="kg"></label>
+            <label>中 <input type="number" step="0.5" min="0" class="weight-preset-input" data-weight-level-target="mid" placeholder="kg"></label>
+            <label>高 <input type="number" step="0.5" min="0" class="weight-preset-input" data-weight-level-target="high" placeholder="kg"></label>
+          </div>
+          <div class="weight-level-slider">
+            <input type="range" min="0" max="2" value="2" step="1"
+                   data-weight-level-target="slider"
+                   data-action="input->weight-level#change">
+            <span class="weight-level-current" data-weight-level-target="label">高重量</span>
+          </div>
         </div>
 
         <table>

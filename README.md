@@ -1,0 +1,2 @@
+# Application-Development-with-Rails
+3月25日RailsでAIを使ってアプリケーション開発をしたワークショップの記録

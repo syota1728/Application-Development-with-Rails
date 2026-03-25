@@ -1,8 +1,19 @@
 <tr id="<%= dom_id(workout_set) %>">
   <td>セット <%= workout_set.set_number %></td>
-  <td><%= workout_set.weight %> kg</td>
-  <td><%= workout_set.reps %> 回</td>
+  <td>
+    <%= form_with model: workout_set, method: :patch, data: { controller: "inline-edit", action: "change->inline-edit#submit" } do |f| %>
+      <%= f.number_field :weight, step: 0.5, min: 0, value: workout_set.weight, placeholder: "kg", class: "inline-input" %>
+    <% end %>
+  </td>
+  <td>
+    <%= form_with model: workout_set, method: :patch, data: { controller: "inline-edit", action: "change->inline-edit#submit" } do |f| %>
+      <%= f.number_field :reps, min: 1, value: workout_set.reps, placeholder: "回", class: "inline-input" %>
+    <% end %>
+  </td>
   <td>
     <button class="btn btn-complete btn-sm" data-action="interval-timer#complete">完了</button>
+  </td>
+  <td>
+    <%= button_to "削除", workout_set_path(workout_set), method: :delete, class: "btn btn-delete btn-sm" %>
   </td>
 </tr>

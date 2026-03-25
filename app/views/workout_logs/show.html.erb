@@ -9,6 +9,7 @@
         <th>重量 (kg)</th>
         <th>回数</th>
         <th>完了</th>
+        <th></th>
       </tr>
     </thead>
     <tbody id="workout_sets_<%= @workout_log.id %>">
@@ -18,17 +19,17 @@
     </tbody>
   </table>
 
-  <div id="workout_set_form_<%= @workout_log.id %>" style="margin-top: 0.5rem;">
-    <%= render partial: "workout_sets/form", locals: { workout_log: @workout_log, workout_set: @workout_set } %>
-  </div>
+  <%= button_to "セット追加", workout_log_workout_sets_path(@workout_log), class: "btn btn-sm", style: "margin-top: 0.5rem;" %>
 
   <div class="interval-overlay" data-interval-timer-target="overlay" style="display: none;">
     <div class="interval-modal">
       <h3>インターバル</h3>
       <div class="timer-display" data-interval-timer-target="display">01:00</div>
       <div class="timer-controls">
+        <button data-action="interval-timer#subtract" class="btn btn-reset">-10s</button>
         <button data-action="interval-timer#stop" class="btn btn-stop">停止</button>
         <button data-action="interval-timer#reset" class="btn btn-reset">リセット</button>
+        <button data-action="interval-timer#add" class="btn">+10s</button>
       </div>
     </div>
   </div>

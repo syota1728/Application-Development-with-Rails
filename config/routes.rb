@@ -14,7 +14,7 @@ Rails.application.routes.draw do
   get "daily/:date", to: "daily_workouts#show", as: :daily_workout, constraints: { date: /\d{4}-\d{2}-\d{2}/ }
 
   resources :workout_logs, only: [ :create, :show, :destroy ] do
-    resources :workout_sets, only: [ :create, :destroy ], shallow: true
+    resources :workout_sets, only: [ :create, :update, :destroy ], shallow: true
   end
 
   get "calendar", to: "calendar#index"

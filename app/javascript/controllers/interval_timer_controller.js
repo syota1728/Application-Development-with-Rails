@@ -41,6 +41,16 @@ export default class extends Controller {
     this.startCountdown()
   }
 
+  add() {
+    this.remaining += 10
+    this.updateDisplay()
+  }
+
+  subtract() {
+    this.remaining = Math.max(0, this.remaining - 10)
+    this.updateDisplay()
+  }
+
   stopCountdown() {
     if (this.intervalId) {
       clearInterval(this.intervalId)

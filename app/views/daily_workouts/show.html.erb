@@ -1,0 +1,71 @@
+<h1><%= @date.strftime("%Y年%m月%d日") %>のトレーニング</h1>
+
+<% if @workout_logs.any? %>
+  <% @workout_logs.each do |log| %>
+    <div class="exercise-card">
+      <div class="exercise-card-header">
+        <h2><%= log.exercise.name %></h2>
+        <%= button_to "削除", workout_log_path(log), method: :delete,
+              class: "btn btn-delete btn-sm",
+              data: { turbo_confirm: "#{log.exercise.name}の記録を削除しますか？" } %>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>セット</th>
+            <th>重量 (kg)</th>
+            <th>回数</th>
+            <th>完了</th>
+          </tr>
+        </thead>
+        <tbody id="workout_sets_<%= log.id %>">
+          <% log.workout_sets.order(:set_number).each do |set| %>
+            <%= render partial: "workout_sets/workout_set", locals: { workout_set: set } %>
+          <% end %>
+        </tbody>
+      </table>
+
+      <div id="workout_set_form_<%= log.id %>" style="margin-top: 0.5rem;">
+        <%= render partial: "workout_sets/form", locals: { workout_log: log, workout_set: log.workout_sets.build } %>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <p class="empty-state">この日のトレーニング記録はまだありません。</p>
+<% end %>
+
+<div class="add-menu-section" data-controller="menu-selector">
+  <button class="btn" data-action="menu-selector#toggle">メニューを追加</button>
+
+  <div class="exercise-list" data-menu-selector-target="list" style="display: none;">
+    <h3>種目を選択</h3>
+    <% @exercises.each do |exercise| %>
+      <%= form_with model: WorkoutLog.new, class: "exercise-select-form" do |f| %>
+        <%= f.hidden_field :exercise_id, value: exercise.id %>
+        <%= f.hidden_field :performed_on, value: @date %>
+        <%= f.submit exercise.name, class: "btn btn-exercise" %>
+      <% end %>
+    <% end %>
+    <% if @exercises.empty? %>
+      <p><%= link_to "種目を登録してください", exercises_path %></p>
+    <% end %>
+  </div>
+</div>
+
+<div id="interval-timer" data-controller="interval-timer">
+  <div class="interval-overlay" data-interval-timer-target="overlay" style="display: none;">
+    <div class="interval-modal">
+      <h3>インターバル</h3>
+      <div class="timer-display" data-interval-timer-target="display">01:00</div>
+      <div class="timer-controls">
+        <button data-action="interval-timer#stop" class="btn btn-stop">停止</button>
+        <button data-action="interval-timer#reset" class="btn btn-reset">リセット</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="actions" style="margin-top: 2rem;">
+  <%= link_to "カレンダーに戻る", root_path %>
+</div>

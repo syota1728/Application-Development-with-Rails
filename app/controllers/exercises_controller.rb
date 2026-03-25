@@ -17,6 +17,21 @@ class ExercisesController < ApplicationController
     end
   end
 
+  def edit
+    @exercise = Exercise.find(params[:id])
+  end
+
+  def update
+    @exercise = Exercise.find(params[:id])
+    @exercise.assign_attributes(exercise_params)
+    @exercise.equipment_types = @exercise.equipment_types&.reject(&:blank?) || []
+    if @exercise.save
+      redirect_to exercises_path, notice: "種目「#{@exercise.name}」を更新しました。"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   def destroy
     @exercise = Exercise.find(params[:id])
     if @exercise.destroy

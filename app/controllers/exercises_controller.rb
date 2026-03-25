@@ -1,6 +1,6 @@
 class ExercisesController < ApplicationController
   def index
-    @exercises = Exercise.order(:name)
+    @exercises = Exercise.order(:body_part, :name)
   end
 
   def new
@@ -28,6 +28,6 @@ class ExercisesController < ApplicationController
   private
 
   def exercise_params
-    params.expect(exercise: [ :name ])
+    params.expect(exercise: [ :name, :body_part ])
   end
 end

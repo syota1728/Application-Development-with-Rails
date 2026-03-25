@@ -53,15 +53,20 @@
   <button class="btn" data-action="menu-selector#toggle">メニューを追加</button>
 
   <div class="exercise-list" data-menu-selector-target="list" style="display: none;">
-    <h3>種目を選択</h3>
-    <% @exercises.each do |exercise| %>
-      <%= form_with model: WorkoutLog.new, class: "exercise-select-form" do |f| %>
-        <%= f.hidden_field :exercise_id, value: exercise.id %>
-        <%= f.hidden_field :performed_on, value: @date %>
-        <%= f.submit exercise.name, class: "btn btn-exercise" %>
+    <% if @exercises.any? %>
+      <% @exercises.group_by(&:body_part).each do |body_part, exercises| %>
+        <h3><%= body_part %></h3>
+        <div>
+          <% exercises.each do |exercise| %>
+            <%= form_with model: WorkoutLog.new, class: "exercise-select-form" do |f| %>
+              <%= f.hidden_field :exercise_id, value: exercise.id %>
+              <%= f.hidden_field :performed_on, value: @date %>
+              <%= f.submit exercise.name, class: "btn btn-exercise" %>
+            <% end %>
+          <% end %>
+        </div>
       <% end %>
-    <% end %>
-    <% if @exercises.empty? %>
+    <% else %>
       <p><%= link_to "種目を登録してください", exercises_path %></p>
     <% end %>
   </div>

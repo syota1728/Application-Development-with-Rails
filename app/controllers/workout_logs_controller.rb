@@ -2,7 +2,10 @@ class WorkoutLogsController < ApplicationController
   def create
     @workout_log = Current.user.workout_logs.build(workout_log_params)
     if @workout_log.save
-      redirect_to @workout_log
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to daily_workout_path(date: @workout_log.performed_on) }
+      end
     else
       redirect_to daily_workout_path(date: @workout_log.performed_on), alert: @workout_log.errors.full_messages.join(", ")
     end

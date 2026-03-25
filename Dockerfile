@@ -77,4 +77,4 @@ ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
 # Start server via Thruster by default, this can be overwritten at runtime
 EXPOSE 80
-CMD ["bundle", "exec", "thrust", "bundle", "exec", "rails", "server"]
+CMD ["/bin/bash", "-c", "bundle exec thrust bundle exec rails server"]

@@ -36,6 +36,11 @@ class WorkoutSetsController < ApplicationController
     @workout_log = @workout_set.workout_log
     @workout_set.destroy
 
+    @workout_log.workout_sets.order(:set_number).each.with_index(1) do |set, i|
+      set.update_column(:set_number, i) if set.set_number != i
+    end
+    @workout_sets = @workout_log.workout_sets.order(:set_number)
+
     respond_to do |format|
       format.turbo_stream
       format.html { redirect_to @workout_log }

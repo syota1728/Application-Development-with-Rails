@@ -1,38 +1,53 @@
 <h1><%= @date.strftime("%Y年%m月%d日") %>のトレーニング</h1>
 
-<% if @workout_logs.any? %>
-  <% @workout_logs.each do |log| %>
-    <div class="exercise-card">
-      <div class="exercise-card-header">
-        <h2><%= log.exercise.name %></h2>
-        <%= button_to "削除", workout_log_path(log), method: :delete,
-              class: "btn btn-delete btn-sm",
-              data: { turbo_confirm: "#{log.exercise.name}の記録を削除しますか？" } %>
+<div data-controller="interval-timer">
+  <% if @workout_logs.any? %>
+    <% @workout_logs.each do |log| %>
+      <div class="exercise-card">
+        <div class="exercise-card-header">
+          <h2><%= log.exercise.name %></h2>
+          <%= button_to "削除", workout_log_path(log), method: :delete,
+                class: "btn btn-delete btn-sm",
+                data: { turbo_confirm: "#{log.exercise.name}の記録を削除しますか？" } %>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>セット</th>
+              <th>重量 (kg)</th>
+              <th>回数</th>
+              <th>完了</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="workout_sets_<%= log.id %>">
+            <% log.workout_sets.order(:set_number).each do |set| %>
+              <%= render partial: "workout_sets/workout_set", locals: { workout_set: set } %>
+            <% end %>
+          </tbody>
+        </table>
+
+        <%= button_to "セット追加", workout_log_workout_sets_path(log), class: "btn btn-sm", style: "margin-top: 0.5rem;" %>
       </div>
-
-      <table>
-        <thead>
-          <tr>
-            <th>セット</th>
-            <th>重量 (kg)</th>
-            <th>回数</th>
-            <th>完了</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="workout_sets_<%= log.id %>">
-          <% log.workout_sets.order(:set_number).each do |set| %>
-            <%= render partial: "workout_sets/workout_set", locals: { workout_set: set } %>
-          <% end %>
-        </tbody>
-      </table>
-
-      <%= button_to "セット追加", workout_log_workout_sets_path(log), class: "btn btn-sm", style: "margin-top: 0.5rem;" %>
-    </div>
+    <% end %>
+  <% else %>
+    <p class="empty-state">この日のトレーニング記録はまだありません。</p>
   <% end %>
-<% else %>
-  <p class="empty-state">この日のトレーニング記録はまだありません。</p>
-<% end %>
+
+  <div class="interval-overlay" data-interval-timer-target="overlay" style="display: none;">
+    <div class="interval-modal">
+      <h3>インターバル</h3>
+      <div class="timer-display" data-interval-timer-target="display">01:00</div>
+      <div class="timer-controls">
+        <button data-action="interval-timer#subtract" class="btn btn-reset">-10s</button>
+        <button data-action="interval-timer#stop" class="btn btn-stop">停止</button>
+        <button data-action="interval-timer#reset" class="btn btn-reset">リセット</button>
+        <button data-action="interval-timer#add" class="btn">+10s</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="add-menu-section" data-controller="menu-selector">
   <button class="btn" data-action="menu-selector#toggle">メニューを追加</button>
@@ -49,21 +64,6 @@
     <% if @exercises.empty? %>
       <p><%= link_to "種目を登録してください", exercises_path %></p>
     <% end %>
-  </div>
-</div>
-
-<div id="interval-timer" data-controller="interval-timer">
-  <div class="interval-overlay" data-interval-timer-target="overlay" style="display: none;">
-    <div class="interval-modal">
-      <h3>インターバル</h3>
-      <div class="timer-display" data-interval-timer-target="display">01:00</div>
-      <div class="timer-controls">
-        <button data-action="interval-timer#subtract" class="btn btn-reset">-10s</button>
-        <button data-action="interval-timer#stop" class="btn btn-stop">停止</button>
-        <button data-action="interval-timer#reset" class="btn btn-reset">リセット</button>
-        <button data-action="interval-timer#add" class="btn">+10s</button>
-      </div>
-    </div>
   </div>
 </div>
 

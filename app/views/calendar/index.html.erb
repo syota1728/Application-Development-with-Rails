@@ -22,7 +22,7 @@
     <% @weeks.each do |week| %>
       <tr>
         <% week.each do |day| %>
-          <td class="calendar-day <%= 'other-month' unless day.month == @month %> <%= 'today' if day == Date.today %>">
+          <td class="calendar-day <%= 'other-month' unless day.month == @month %> <%= 'today' if day == Date.current %>">
             <%= link_to daily_workout_path(date: day), class: "day-link" do %>
               <div class="day-number"><%= day.day %></div>
               <% if @logs_by_date[day] %>

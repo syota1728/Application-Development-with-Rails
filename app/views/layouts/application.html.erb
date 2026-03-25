@@ -28,7 +28,7 @@
     <nav class="main-nav">
       <div class="nav-links">
         <%= link_to "カレンダー", root_path %>
-        <%= link_to "今日の記録", daily_workout_path(date: Date.today) %>
+        <%= link_to "今日の記録", daily_workout_path(date: Date.current) %>
         <%= link_to "種目管理", exercises_path %>
       </div>
       <% if authenticated? %>

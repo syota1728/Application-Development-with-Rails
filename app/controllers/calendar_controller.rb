@@ -1,7 +1,7 @@
 class CalendarController < ApplicationController
   def index
-    @year = (params[:year] || Date.today.year).to_i
-    @month = (params[:month] || Date.today.month).to_i
+    @year = (params[:year] || Date.current.year).to_i
+    @month = (params[:month] || Date.current.month).to_i
     @date = Date.new(@year, @month, 1)
 
     first_day = @date.beginning_of_month

@@ -1,0 +1,9 @@
+<%= turbo_stream.append "workout_sets_#{@workout_log.id}" do %>
+  <%= render partial: "workout_sets/workout_set", locals: { workout_set: @workout_set } %>
+<% end %>
+
+<%= turbo_stream.replace "workout_set_form_#{@workout_log.id}" do %>
+  <div id="workout_set_form_<%= @workout_log.id %>">
+    <%= render partial: "workout_sets/form", locals: { workout_log: @workout_log, workout_set: @new_workout_set } %>
+  </div>
+<% end %>

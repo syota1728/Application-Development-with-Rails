@@ -1,0 +1,8 @@
+<tr id="<%= dom_id(workout_set) %>">
+  <td>セット <%= workout_set.set_number %></td>
+  <td><%= workout_set.weight %> kg</td>
+  <td><%= workout_set.reps %> 回</td>
+  <td>
+    <button class="btn btn-complete btn-sm" data-action="interval-timer#complete">完了</button>
+  </td>
+</tr>

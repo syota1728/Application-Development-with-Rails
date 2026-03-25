@@ -1,6 +1,6 @@
 class WorkoutSetsController < ApplicationController
   def create
-    @workout_log = WorkoutLog.find(params[:workout_log_id])
+    @workout_log = Current.user.workout_logs.find(params[:workout_log_id])
     @workout_set = @workout_log.workout_sets.build(
       set_number: @workout_log.workout_sets.count + 1
     )
@@ -50,6 +50,6 @@ class WorkoutSetsController < ApplicationController
   private
 
   def workout_set_params
-    params.expect(workout_set: [ :reps, :weight ])
+    params.expect(workout_set: [ :reps, :weight, :equipment_type ])
   end
 end

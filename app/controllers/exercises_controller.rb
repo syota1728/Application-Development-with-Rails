@@ -9,6 +9,7 @@ class ExercisesController < ApplicationController
 
   def create
     @exercise = Exercise.new(exercise_params)
+    @exercise.equipment_types = @exercise.equipment_types&.reject(&:blank?) || []
     if @exercise.save
       redirect_to exercises_path, notice: "種目「#{@exercise.name}」を登録しました。"
     else
@@ -28,6 +29,6 @@ class ExercisesController < ApplicationController
   private
 
   def exercise_params
-    params.expect(exercise: [ :name, :body_part ])
+    params.permit(exercise: [ :name, :body_part, equipment_types: [] ]).require(:exercise)
   end
 end

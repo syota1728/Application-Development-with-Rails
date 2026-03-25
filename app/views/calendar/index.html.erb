@@ -26,9 +26,11 @@
             <%= link_to daily_workout_path(date: day), class: "day-link" do %>
               <div class="day-number"><%= day.day %></div>
               <% if @logs_by_date[day] %>
-                <% @logs_by_date[day].each do |log| %>
-                  <span class="calendar-badge"><%= log.exercise.name %></span>
-                <% end %>
+                <div class="calendar-dots">
+                  <% @logs_by_date[day].map { |log| log.exercise.body_part }.uniq.each do |bp| %>
+                    <span class="calendar-dot bp-<%= bp %>">&#x25CF;</span>
+                  <% end %>
+                </div>
               <% end %>
             <% end %>
           </td>

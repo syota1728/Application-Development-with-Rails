@@ -21,6 +21,18 @@
     <%= f.text_field :name, autofocus: true %>
   </div>
 
+  <div class="field">
+    <label>器具タイプ（複数選択可）</label>
+    <div class="checkbox-group">
+      <% Exercise::EQUIPMENT_TYPES.each do |eq| %>
+        <label class="checkbox-label">
+          <%= check_box_tag "exercise[equipment_types][]", eq, @exercise.equipment_types&.include?(eq) %>
+          <%= eq %>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
   <div class="actions">
     <%= f.submit "登録" %>
     <%= link_to "戻る", exercises_path %>

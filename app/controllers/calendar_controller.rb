@@ -11,8 +11,8 @@ class CalendarController < ApplicationController
 
     @weeks = (@start_date..@end_date).to_a.each_slice(7).to_a
 
-    logs = WorkoutLog.includes(:exercise)
-                     .where(performed_on: @start_date..@end_date)
+    logs = Current.user.workout_logs.includes(:exercise)
+                       .where(performed_on: @start_date..@end_date)
     @logs_by_date = logs.group_by(&:performed_on)
 
     @prev_month = @date - 1.month

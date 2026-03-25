@@ -10,13 +10,31 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_25_084916) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_25_135451) do
   create_table "exercises", force: :cascade do |t|
     t.string "body_part", default: "その他", null: false
     t.datetime "created_at", null: false
+    t.text "equipment_types"
     t.string "name", null: false
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_exercises_on_name", unique: true
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "ip_address"
+    t.datetime "updated_at", null: false
+    t.string "user_agent"
+    t.integer "user_id", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "email_address", null: false
+    t.string "password_digest", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
   create_table "workout_logs", force: :cascade do |t|
@@ -24,12 +42,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_25_084916) do
     t.integer "exercise_id", null: false
     t.date "performed_on", null: false
     t.datetime "updated_at", null: false
+    t.integer "user_id"
     t.index ["exercise_id", "performed_on"], name: "index_workout_logs_on_exercise_id_and_performed_on", unique: true
     t.index ["exercise_id"], name: "index_workout_logs_on_exercise_id"
+    t.index ["user_id"], name: "index_workout_logs_on_user_id"
   end
 
   create_table "workout_sets", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.string "equipment_type"
     t.integer "reps"
     t.integer "set_number", null: false
     t.datetime "updated_at", null: false
@@ -38,6 +59,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_25_084916) do
     t.index ["workout_log_id"], name: "index_workout_sets_on_workout_log_id"
   end
 
+  add_foreign_key "sessions", "users"
   add_foreign_key "workout_logs", "exercises"
+  add_foreign_key "workout_logs", "users"
   add_foreign_key "workout_sets", "workout_logs"
 end

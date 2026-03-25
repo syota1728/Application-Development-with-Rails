@@ -1,9 +1,9 @@
 class DailyWorkoutsController < ApplicationController
   def show
     @date = Date.parse(params[:date])
-    @workout_logs = WorkoutLog.includes(:exercise, :workout_sets)
+    @workout_logs = Current.user.workout_logs.includes(:exercise, :workout_sets)
                               .where(performed_on: @date)
                               .order(:created_at)
-    @exercises = Exercise.order(:name)
+    @exercises = Exercise.order(:body_part, :name)
   end
 end

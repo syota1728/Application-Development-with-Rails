@@ -1,5 +1,13 @@
+<% exercise = workout_set.workout_log.exercise %>
 <tr id="<%= dom_id(workout_set) %>">
   <td>セット <%= workout_set.set_number %></td>
+  <% if exercise.equipment_options? %>
+    <td>
+      <%= form_with model: workout_set, method: :patch, data: { controller: "inline-edit", action: "change->inline-edit#submit" } do |f| %>
+        <%= f.select :equipment_type, exercise.equipment_types, { include_blank: "選択", selected: workout_set.equipment_type }, class: "inline-select" %>
+      <% end %>
+    </td>
+  <% end %>
   <td>
     <%= form_with model: workout_set, method: :patch, data: { controller: "inline-edit", action: "change->inline-edit#submit" } do |f| %>
       <%= f.number_field :weight, step: 0.5, min: 0, value: workout_set.weight, placeholder: "kg", class: "inline-input" %>

@@ -3,9 +3,9 @@
 <div data-controller="interval-timer">
   <% if @workout_logs.any? %>
     <% @workout_logs.each do |log| %>
-      <div class="exercise-card">
+      <div class="exercise-card" style="border-left: 4px solid" data-body-part="<%= log.exercise.body_part %>">
         <div class="exercise-card-header">
-          <h2><%= log.exercise.name %></h2>
+          <h2><span class="bp-<%= log.exercise.body_part %>">●</span> <%= log.exercise.name %></h2>
           <%= button_to "削除", workout_log_path(log), method: :delete,
                 class: "btn btn-delete btn-sm",
                 data: { turbo_confirm: "#{log.exercise.name}の記録を削除しますか？" } %>
@@ -15,6 +15,7 @@
           <thead>
             <tr>
               <th>セット</th>
+              <% if log.exercise.equipment_options? %><th>器具</th><% end %>
               <th>重量 (kg)</th>
               <th>回数</th>
               <th>完了</th>

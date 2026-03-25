@@ -9,6 +9,7 @@
       <thead>
         <tr>
           <th>種目名</th>
+          <th>器具</th>
           <th></th>
         </tr>
       </thead>
@@ -16,6 +17,7 @@
         <% exercises.each do |exercise| %>
           <tr>
             <td><%= exercise.name %></td>
+            <td><%= exercise.equipment_types&.join(" / ") %></td>
             <td>
               <%= button_to "削除", exercise_path(exercise), method: :delete,
                     data: { turbo_confirm: "「#{exercise.name}」を削除しますか？" } %>

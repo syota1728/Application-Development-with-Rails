@@ -1,6 +1,6 @@
 class WorkoutLogsController < ApplicationController
   def create
-    @workout_log = WorkoutLog.new(workout_log_params)
+    @workout_log = Current.user.workout_logs.build(workout_log_params)
     if @workout_log.save
       redirect_to @workout_log
     else
@@ -9,12 +9,12 @@ class WorkoutLogsController < ApplicationController
   end
 
   def show
-    @workout_log = WorkoutLog.includes(:exercise, :workout_sets).find(params[:id])
+    @workout_log = Current.user.workout_logs.includes(:exercise, :workout_sets).find(params[:id])
     @workout_set = @workout_log.workout_sets.build
   end
 
   def destroy
-    @workout_log = WorkoutLog.find(params[:id])
+    @workout_log = Current.user.workout_logs.find(params[:id])
     date = @workout_log.performed_on
     @workout_log.destroy
     redirect_to daily_workout_path(date: date), notice: "#{@workout_log.exercise.name}の記録を削除しました。"

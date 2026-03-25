@@ -10,7 +10,11 @@ export default class extends Controller {
     this.audioContext = null
   }
 
-  complete() {
+  complete(event) {
+    const checkBtn = event.currentTarget
+    if (checkBtn && checkBtn.classList) {
+      checkBtn.classList.add("checked")
+    }
     this.remaining = this.durationValue
     this.updateDisplay()
     this.overlayTarget.style.display = "flex"

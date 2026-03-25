@@ -18,8 +18,8 @@
       <%= f.number_field :reps, min: 1, value: workout_set.reps, placeholder: "回", class: "inline-input" %>
     <% end %>
   </td>
-  <td>
-    <button class="btn btn-complete btn-sm" data-action="interval-timer#complete">完了</button>
+  <td class="td-check">
+    <span class="check-btn" data-action="click->interval-timer#complete">&#x2714;</span>
   </td>
   <td>
     <%= button_to "削除", workout_set_path(workout_set), method: :delete, class: "btn btn-delete btn-sm" %>

@@ -144,9 +144,28 @@ button[value="delete"]:hover, button.btn-delete:hover { background: #c0392b; }
 .btn-move:hover { background: #eee; color: #333; }
 .btn-sm { padding: 0.25rem 0.6rem; font-size: 0.8rem; }
 
-/* Complete button */
-.btn-complete { background: #27ae60; }
-.btn-complete:hover { background: #219a52; }
+/* Check button */
+.check-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ddd;
+  color: #999;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  user-select: none;
+  line-height: 1;
+}
+.check-btn:hover { background: #ccc; color: #666; }
+.check-btn.checked {
+  background: #27ae60;
+  color: #fff;
+}
+.td-check { text-align: center; }
 
 /* Interval Timer Overlay */
 .interval-overlay {
